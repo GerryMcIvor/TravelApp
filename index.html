@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>France Holiday Itinerary</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            font-size: 0.95em;
+        }
+
+        .legend-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        .badge-travel {
+            background-color: #FF6B6B;
+        }
+
+        .badge-explore {
+            background-color: #4ECDC4;
+        }
+
+        .badge-culture {
+            background-color: #FFE66D;
+            color: #333;
+        }
+
+        .badge-relaxation {
+            background-color: #95E1D3;
+            color: #333;
+        }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .day-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .day-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .day-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .day-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .day-date {
+            font-size: 0.9em;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .destination {
+            font-size: 1.6em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .activity {
+            font-size: 0.95em;
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            min-height: 40px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            color: white;
+            margin-top: 8px;
+        }
+
+        .badge-travel {
+            background-color: #FF6B6B;
+        }
+
+        .badge-explore {
+            background-color: #4ECDC4;
+        }
+
+        .badge-culture {
+            background-color: #FFE66D;
+            color: #333;
+        }
+
+        .badge-relaxation {
+            background-color: #95E1D3;
+            color: #333;
+        }
+
+        .trip-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            color: white;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .calendar {
+                grid-template-columns: 1fr;
+            }
+
+            .legend {
+                gap: 15px;
+            }
+
+            .trip-stats {
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🇫🇷 France Adventure</h1>
+            <p>A 14-Day Journey through the Heart of France</p>
+            <p style="font-size: 1em; margin-top: 10px; opacity: 0.85;">February 15 - February 28, 2026</p>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <span class="legend-badge badge-travel">Travel</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-badge badge-explore">Explore</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-badge badge-culture">Culture</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-badge badge-relaxation">Relaxation</span>
+            </div>
+        </div>
+
+        <div class="calendar" id="calendar"></div>
+
+        <div class="trip-stats">
+            <div class="stat">
+                <div class="stat-number">14</div>
+                <div class="stat-label">Days</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">6</div>
+                <div class="stat-label">Cities</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">Memories</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const itinerary = [
+            { day: 1, date: 'Feb 15', destination: 'Paris', activity: 'Arrive at CDG Airport, settle into accommodation, evening stroll along Seine', type: 'travel' },
+            { day: 2, date: 'Feb 16', destination: 'Paris', activity: 'Eiffel Tower, Trocadéro, Arc de Triomphe', type: 'explore' },
+            { day: 3, date: 'Feb 17', destination: 'Paris', activity: 'Louvre Museum, Notre-Dame Cathedral, Île de la Cité', type: 'culture' },
+            { day: 4, date: 'Feb 18', destination: 'Paris', activity: 'Montmartre, Sacré-Cœur, local cafés and bistros', type: 'culture' },
+            { day: 5, date: 'Feb 19', destination: 'Paris → Lyon', activity: 'Train to Lyon, explore Old Town (Vieux Lyon)', type: 'travel' },
+            { day: 6, date: 'Feb 20', destination: 'Lyon', activity: 'Basilica of Notre-Dame de Fourvière, Roman theaters', type: 'culture' },
+            { day: 7, date: 'Feb 21', destination: 'Lyon', activity: 'Confluence Museum, local cuisine tasting', type: 'explore' },
+            { day: 8, date: 'Feb 22', destination: 'Lyon → Provence', activity: 'Drive to Provence, sunset in Lavender fields', type: 'relaxation' },
+            { day: 9, date: 'Feb 23', destination: 'Avignon', activity: 'Papal Palace, Avignon Bridge, city walls', type: 'culture' },
+            { day: 10, date: 'Feb 24', destination: 'Provence', activity: 'Village markets, local wine tasting, scenic drives', type: 'explore' },
+            { day: 11, date: 'Feb 25', destination: 'Côte d\'Azur', activity: 'Travel to Nice, Promenade des Anglais, beach relaxation', type: 'relaxation' },
+            { day: 12, date: 'Feb 26', destination: 'Nice', activity: 'Old Town exploration, local restaurants, Mediterranean views', type: 'explore' },
+            { day: 13, date: 'Feb 27', destination: 'Nice', activity: 'Day trip to Monaco, glamorous shopping and dining', type: 'explore' },
+            { day: 14, date: 'Feb 28', destination: 'Nice → Paris', activity: 'Return flight, last-minute shopping at Duty Free', type: 'travel' }
+        ];
+
+        const calendar = document.getElementById('calendar');
+
+        itinerary.forEach(item => {
+            const dayCard = document.createElement('div');
+            dayCard.className = 'day-card';
+            dayCard.innerHTML = `
+                <div class="day-number">Day ${item.day}</div>
+                <div class="day-date">${item.date}</div>
+                <div class="destination">${item.destination}</div>
+                <div class="activity">${item.activity}</div>
+                <span class="badge badge-${item.type}">${item.type.charAt(0).toUpperCase() + item.type.slice(1)}</span>
+            `;
+            calendar.appendChild(dayCard);
+        });
+    </script>
+</body>
+</html>
